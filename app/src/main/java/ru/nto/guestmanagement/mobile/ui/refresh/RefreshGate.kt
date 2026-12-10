@@ -24,10 +24,7 @@ class RefreshGate {
     private val lock = Any()
     private var currentJob: Job? = null
 
-    fun launch(
-        scope: CoroutineScope,
-        block: suspend () -> Unit
-    ): Job? {
+    fun launch(scope: CoroutineScope, block: suspend () -> Unit): Job? {
         synchronized(lock) {
             if (currentJob?.isActive == true) {
                 return null

@@ -189,7 +189,6 @@ fun RequestDetailsScreen(
 
         Button(
             onClick = { loadDetails(context) },
-            enabled = !isLoading,
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag(TestIds.DETAILS_REFRESH)

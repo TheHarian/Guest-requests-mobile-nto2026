@@ -67,7 +67,7 @@ fun RequestFormScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val api = remember { RequestsApi(container.httpClient) }
-    var isLoading by rememberSaveable { mutableStateOf(false) }
+    var isLoading by remember { mutableStateOf(false) }
     var hasTriedSubmit by rememberSaveable { mutableStateOf(false) }
     var serverErrors by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var commonError by rememberSaveable { mutableStateOf<String?>(null) }
@@ -122,7 +122,7 @@ fun RequestFormScreen(
 
         val parsedDate = LocalDate.parse(
             date,
-            DateTimeFormatter.ofPattern("dd.MM.yyyy")
+            DateTimeFormatter.ofPattern("dd.MM.uuuu")
                 .withResolverStyle(ResolverStyle.STRICT)
         )
 
@@ -418,7 +418,7 @@ private fun validateForm(
 
         LocalDate.parse(
             date,
-            DateTimeFormatter.ofPattern("dd.MM.yyyy")
+            DateTimeFormatter.ofPattern("dd.MM.uuuu")
                 .withResolverStyle(ResolverStyle.STRICT)
         )
     } catch (_: Exception) {
